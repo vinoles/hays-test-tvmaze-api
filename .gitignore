@@ -5,7 +5,10 @@
 .env.production
 .phpactor.json
 .phpunit.result.cache
-/.codex
+/.agents/
+/.claude/
+/.codex/
+/.composer/
 /.cursor/
 /.idea
 /.nova
@@ -21,6 +24,7 @@
 /storage/*.key
 /storage/pail
 /vendor
+.local/
 _ide_helper.php
 Homestead.json
 Homestead.yaml
