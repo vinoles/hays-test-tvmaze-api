@@ -2,4 +2,6 @@
 
 namespace App\Exceptions;
 
-class TvMazeNotFoundException extends TvMazeException {}
+use RuntimeException;
+
+class TvMazeNotFoundException extends RuntimeException {}

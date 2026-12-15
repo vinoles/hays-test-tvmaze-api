@@ -2,4 +2,6 @@
 
 namespace App\Exceptions;
 
-class TvMazeInvalidResponseException extends TvMazeException {}
+use RuntimeException;
+
+class TvMazeInvalidResponseException extends RuntimeException {}
