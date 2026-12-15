@@ -5,4 +5,4 @@ use App\Http\Controllers\Api\Series\ShowSeriesController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/series', SearchSeriesController::class);
-Route::get('/series/{id}', ShowSeriesController::class)->whereNumber('id');
+Route::get('/series/{id}', ShowSeriesController::class);
