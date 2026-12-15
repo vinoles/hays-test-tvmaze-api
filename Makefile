@@ -76,7 +76,7 @@ key:
 	fi
 
 test:
-	$(SAIL) test
+	$(SAIL) test --parallel
 
 test-unit:
 	$(SAIL) php ./vendor/bin/pest tests/Unit
