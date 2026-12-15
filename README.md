@@ -49,9 +49,53 @@ defecto. Si cambias `FORWARD_APP_PORT`, utiliza ese mismo puerto en la URL.
 
 ## API externa
 
-Configura en `.env` las variables necesarias para TVMaze que use la aplicación.
-No guardes credenciales ni valores sensibles en el repositorio. Usa
-`.env.example` únicamente para documentar nombres y valores seguros.
+El backend expone una API propia para que el frontend no dependa directamente
+del formato de TVMaze. La aplicación usa el cliente HTTP de Laravel y un macro
+`Http::tvmaze()` que centraliza la URL base, timeout, cabecera JSON y reintentos.
+
+Variables disponibles en `.env`:
+
+```dotenv
+TVMAZE_API_URL=https://api.tvmaze.com
+TVMAZE_TIMEOUT=10
+TVMAZE_RETRIES=2
+TVMAZE_RETRY_DELAY=100
+TVMAZE_RUN_INTEGRATION_TESTS=false
+```
+
+No se requiere Laravel Sanctum: estos endpoints son públicos y el ejercicio no
+incluye autenticación ni usuarios.
+
+### Buscar series
+
+```bash
+curl "http://localhost:8000/api/series?search=girls" \
+  -H "Accept: application/json"
+```
+
+El parámetro `search` es obligatorio y debe tener entre 2 y 100 caracteres.
+Una búsqueda sin resultados devuelve `200` con `data: []`.
+
+### Consultar el detalle de una serie
+
+```bash
+curl "http://localhost:8000/api/series/139" \
+  -H "Accept: application/json"
+```
+
+Los errores de validación devuelven `422`, una serie inexistente devuelve `404`,
+los errores de comunicación devuelven `503` y una respuesta externa inválida
+devuelve `502`.
+
+Cada endpoint tiene un controlador invocable independiente dentro del dominio
+`Series`: una clase, una acción y una única responsabilidad.
+
+Los tests de feature simulan TVMaze para ser deterministas. Existe además un
+test de integración opcional que realiza una petición real. Para ejecutarlo:
+
+```bash
+TVMAZE_RUN_INTEGRATION_TESTS=true php artisan test tests/Integration
+```
 
 ## Comandos diarios
 

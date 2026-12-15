@@ -35,4 +35,11 @@ return [
         ],
     ],
 
+    'tvmaze' => [
+        'url' => env('TVMAZE_API_URL', 'https://api.tvmaze.com'),
+        'timeout' => env('TVMAZE_TIMEOUT', 10),
+        'retries' => env('TVMAZE_RETRIES', 2),
+        'retry_delay' => env('TVMAZE_RETRY_DELAY', 100),
+    ],
+
 ];
