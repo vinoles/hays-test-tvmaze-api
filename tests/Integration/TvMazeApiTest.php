@@ -1,7 +1,7 @@
 <?php
 
 test('searches the real TVMaze API', function () {
-    if (env('TVMAZE_RUN_INTEGRATION_TESTS') !== 'true') {
+    if (getenv('TVMAZE_RUN_INTEGRATION_TESTS') !== 'true') {
         $this->markTestSkipped('Set TVMAZE_RUN_INTEGRATION_TESTS=true to run external API tests.');
     }
 
