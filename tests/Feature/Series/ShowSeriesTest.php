@@ -15,7 +15,9 @@ test('returns the detail of a series', function () {
     $this->getJson('/api/series/139')
         ->assertOk()
         ->assertJsonPath('data.id', 139)
-        ->assertJsonPath('data.name', 'Girls');
+        ->assertJsonPath('data.name', 'Girls')
+        ->assertJsonPath('data.genres', ['Drama'])
+        ->assertJsonPath('data.rating', 6.7);
 });
 
 test('returns not found when the series does not exist', function () {
@@ -25,15 +27,14 @@ test('returns not found when the series does not exist', function () {
 
     $this->getJson('/api/series/999999')
         ->assertNotFound()
-        ->assertJson(['message' => 'TVMaze series 999999 was not found.']);
+        ->assertExactJson(['message' => 'TVMaze series 999999 was not found.']);
 });
 
-test('returns service unavailable when TVMaze fails', function () {
-    Http::fake([
-        'https://api.tvmaze.com/search/shows?q=girls' => Http::response([], 503),
-    ]);
+test('returns not found when the series id is not numeric', function () {
+    Http::fake();
 
-    $this->getJson('/api/series?search=girls')
-        ->assertServiceUnavailable()
-        ->assertJson(['message' => 'TVMaze search is unavailable.']);
+    $this->getJson('/api/series/not-a-number')
+        ->assertNotFound();
+
+    Http::assertNothingSent();
 });
