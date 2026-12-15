@@ -60,6 +60,7 @@ TVMAZE_API_URL=https://api.tvmaze.com
 TVMAZE_TIMEOUT=10
 TVMAZE_RETRIES=2
 TVMAZE_RETRY_DELAY=100
+TVMAZE_RUN_INTEGRATION_TESTS=false
 ```
 
 No se requiere Laravel Sanctum: estos endpoints son públicos y el ejercicio no
@@ -88,6 +89,13 @@ devuelve `502`.
 
 Cada endpoint tiene un controlador invocable independiente dentro del dominio
 `Series`: una clase, una acción y una única responsabilidad.
+
+Los tests de feature simulan TVMaze para ser deterministas. Existe además un
+test de integración opcional que realiza una petición real. Para ejecutarlo:
+
+```bash
+TVMAZE_RUN_INTEGRATION_TESTS=true php artisan test tests/Integration
+```
 
 ## Comandos diarios
 
