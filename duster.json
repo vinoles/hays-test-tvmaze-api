@@ -1,3 +1,8 @@
 {
-    "processTimeout": 120
+    "processTimeout": 120,
+    "exclude": [
+        "database",
+        "resources",
+        "public"
+    ]
 }
