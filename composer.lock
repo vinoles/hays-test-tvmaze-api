@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "821b209fb75b8774d18b0d1fb9365e99",
+    "content-hash": "a2eb29ac6de882f6cd617d301f2f7d01",
     "packages": [
         {
             "name": "brick/math",
@@ -10532,6 +10532,76 @@
             },
             "time": "2026-02-17T17:25:14+00:00",
             "published-time": "2026-02-17T17:26:32+00:00"
+        },
+        {
+            "name": "tightenco/duster",
+            "version": "v3.4.8",
+            "source": {
+                "type": "git",
+                "url": "https://github.com/tighten/duster.git",
+                "reference": "ed2bfee395b276f361989daf68ab56d65e2cb26a"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://api.github.com/repos/tighten/duster/zipball/ed2bfee395b276f361989daf68ab56d65e2cb26a",
+                "reference": "ed2bfee395b276f361989daf68ab56d65e2cb26a",
+                "shasum": ""
+            },
+            "require": {
+                "php": "^8.2.0"
+            },
+            "require-dev": {
+                "friendsofphp/php-cs-fixer": "^3.95",
+                "laravel-zero/framework": "^12.1",
+                "laravel/agent-detector": "^2.0",
+                "laravel/pint": "^1.30",
+                "nunomaduro/termwind": "^2.4",
+                "spatie/invade": "^1.1",
+                "squizlabs/php_codesniffer": "^4.0",
+                "tightenco/tlint": "^9.7"
+            },
+            "bin": [
+                "builds/duster"
+            ],
+            "type": "project",
+            "autoload": {
+                "psr-4": {
+                    "App\\": "app/"
+                }
+            },
+            "notification-url": "https://packagist.org/downloads/",
+            "license": [
+                "MIT"
+            ],
+            "authors": [
+                {
+                    "name": "Matt Stauffer",
+                    "email": "matt@tighten.com",
+                    "homepage": "https://tighten.com",
+                    "role": "Developer"
+                },
+                {
+                    "name": "Anthony Clark",
+                    "email": "anthony@tighten.com",
+                    "homepage": "https://tighten.com",
+                    "role": "Developer"
+                }
+            ],
+            "description": "Automatic configuration for Laravel apps to apply Tighten's standard linting & code standards.",
+            "homepage": "https://github.com/tighten/duster",
+            "keywords": [
+                "Code style",
+                "duster",
+                "laravel",
+                "php",
+                "tightenco"
+            ],
+            "support": {
+                "issues": "https://github.com/tighten/duster/issues",
+                "source": "https://github.com/tighten/duster"
+            },
+            "time": "2026-11-17T19:13:58+00:00",
+            "published-time": "2026-11-17T19:14:59+00:00"
         },
         {
             "name": "webmozart/assert",
