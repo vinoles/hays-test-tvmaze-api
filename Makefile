@@ -5,7 +5,7 @@ SAIL_COMPOSER_IMAGE := laravelsail/php84-composer:latest
 USER_ID := $(shell id -u)
 GROUP_ID := $(shell id -g)
 
-.PHONY: help bootstrap vendor-install env build build-no-cache up down stop restart shell logs key test test-unit test-feature test-filter artisan composer sail
+.PHONY: help bootstrap vendor-install env build build-no-cache up down stop restart shell logs key test test-unit test-feature test-filter duster-lint duster-fix artisan composer sail
 
 help:
 	@printf "%s\n" \
@@ -25,6 +25,8 @@ help:
 		"test-unit     Run Unit tests" \
 		"test-feature  Run Feature tests" \
 		"test-filter   Run tests with filter=..." \
+		"duster-lint   Check PHP code style with Duster" \
+		"duster-fix    Fix PHP code style with Duster" \
 		"artisan       Pass through Artisan commands with cmd=..." \
 		"composer      Pass through Composer commands with cmd=..." \
 		"sail          Pass through raw Sail commands with cmd=..."
@@ -86,6 +88,12 @@ test-feature:
 
 test-filter:
 	$(SAIL) test --filter="$(filter)"
+
+duster-lint:
+	$(SAIL) php ./vendor/bin/duster lint
+
+duster-fix:
+	$(SAIL) php ./vendor/bin/duster fix
 
 artisan:
 	$(SAIL) artisan $(cmd)

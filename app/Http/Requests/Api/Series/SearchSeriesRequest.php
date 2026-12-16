@@ -11,18 +11,18 @@ class SearchSeriesRequest extends FormRequest
         return true;
     }
 
-    protected function prepareForValidation(): void
-    {
-        $this->merge([
-            'search' => is_string($this->search) ? trim($this->search) : $this->search,
-        ]);
-    }
-
     /** @return array<string, array<int, string>> */
     public function rules(): array
     {
         return [
             'search' => ['required', 'string', 'min:2', 'max:100'],
         ];
+    }
+
+    protected function prepareForValidation(): void
+    {
+        $this->merge([
+            'search' => is_string($this->search) ? trim($this->search) : $this->search,
+        ]);
     }
 }
