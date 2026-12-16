@@ -15,7 +15,7 @@ Composer en el equipo host.
 ## Instalación desde cero
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/vinoles/hays-test-tvmaze-api.git tvmaze-api
 cd tvmaze-api
 make bootstrap
 ```
@@ -65,6 +65,25 @@ TVMAZE_RUN_INTEGRATION_TESTS=false
 
 No se requiere Laravel Sanctum: estos endpoints son públicos y el ejercicio no
 incluye autenticación ni usuarios.
+
+### Documentación OpenAPI con Scramble
+
+La API se documenta automáticamente con `dedoc/scramble` a partir de sus rutas,
+controladores, Form Requests y Resources. En el entorno local están disponibles:
+
+- [Interfaz interactiva](http://localhost:8000/docs/api): documentación para
+  explorar y probar los endpoints.
+- [Especificación OpenAPI JSON](http://localhost:8000/docs/api.json): contrato
+  generado para herramientas y consumidores de la API.
+
+Scramble documenta las rutas bajo `/api` y restringe la documentación al entorno
+local por defecto. Para validar o exportar el documento desde Sail:
+
+```bash
+make artisan cmd="scramble:export --path=/tmp/tvmaze-api.json --fail-on-unknown"
+```
+
+La documentación no requiere base de datos ni servicios externos adicionales.
 
 ### Buscar series
 
