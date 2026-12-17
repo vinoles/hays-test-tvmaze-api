@@ -33,7 +33,7 @@ help:
 		"sail          Pass through raw Sail commands with cmd=..."
 
 bootstrap: vendor-install env build up key
-	@APP_URL=$$(awk -F= -v placeholder='$${FORWARD_APP_PORT}' '/^APP_URL=/ { app_url=$$0; sub(/^[^=]*=/, "", app_url) } /^FORWARD_APP_PORT=/ { port=$$2 } END { gsub(/^"|"$$/, "", app_url); gsub(placeholder, port, app_url); print app_url }' .env); \
+	@APP_URL=$$(awk -F= -v placeholder='$${FORWARD_APP_PORT}' '/^APP_URL=/ { app_url=$$0; sub(/^[^=]*=/, "", app_url) } /^FORWARD_APP_PORT=/ { port=$$2 } END { gsub(/^"|"$$/, "", app_url); while ((position = index(app_url, placeholder)) > 0) app_url = substr(app_url, 1, position - 1) port substr(app_url, position + length(placeholder)); print app_url }' .env); \
 	printf "\nTVMaze bootstrap complete. Visit %s\n" "$$APP_URL"
 
 vendor-install:
