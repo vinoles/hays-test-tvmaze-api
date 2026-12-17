@@ -21,6 +21,10 @@ beforeEach(function () {
             return Http::response([], 503);
         }
 
+        if ($query === 'rate-limited') {
+            return Http::response([], 429);
+        }
+
         if ($query === 'invalid-payload') {
             return Http::response('invalid');
         }
@@ -97,6 +101,12 @@ test('returns service unavailable when the search provider fails', function () {
     $this->getJson('/api/series?search=provider-error')
         ->assertServiceUnavailable()
         ->assertExactJson(['message' => 'TVMaze search is unavailable.']);
+});
+
+test('returns too many requests when the search provider rate limits the client', function () {
+    $this->getJson('/api/series?search=rate-limited')
+        ->assertStatus(429)
+        ->assertExactJson(['message' => 'TVMaze rate limit exceeded.']);
 });
 
 test('returns bad gateway when the search provider returns an invalid payload', function () {

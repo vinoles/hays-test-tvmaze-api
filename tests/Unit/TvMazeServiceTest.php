@@ -2,6 +2,7 @@
 
 use App\Exceptions\TvMazeInvalidResponseException;
 use App\Exceptions\TvMazeNotFoundException;
+use App\Exceptions\TvMazeRateLimitedException;
 use App\Exceptions\TvMazeUnavailableException;
 use App\Services\TvMazeService;
 use Illuminate\Http\Client\ConnectionException;
@@ -77,6 +78,15 @@ test('throws when TVMaze cannot find a series', function () {
 
     expect(fn () => app(TvMazeService::class)->find(999999))
         ->toThrow(TvMazeNotFoundException::class);
+});
+
+test('throws when TVMaze rate limits a request', function () {
+    Http::fake([
+        'https://api.tvmaze.com/search/shows?q=girls' => Http::response([], 429),
+    ]);
+
+    expect(fn () => app(TvMazeService::class)->search('girls'))
+        ->toThrow(TvMazeRateLimitedException::class);
 });
 
 test('throws when TVMaze cannot be reached', function () {

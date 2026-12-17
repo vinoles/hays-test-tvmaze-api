@@ -4,6 +4,7 @@ namespace App\Services;
 
 use App\Exceptions\TvMazeInvalidResponseException;
 use App\Exceptions\TvMazeNotFoundException;
+use App\Exceptions\TvMazeRateLimitedException;
 use App\Exceptions\TvMazeUnavailableException;
 use Illuminate\Http\Client\ConnectionException;
 use Illuminate\Support\Facades\Http;
@@ -18,6 +19,10 @@ class TvMazeService
         $response = $this->request('/search/shows', ['q' => $query]);
 
         if (! $response->successful()) {
+            if ($response->status() === 429) {
+                throw new TvMazeRateLimitedException('TVMaze rate limit exceeded.');
+            }
+
             throw new TvMazeUnavailableException('TVMaze search is unavailable.');
         }
 
@@ -48,6 +53,10 @@ class TvMazeService
         }
 
         if (! $response->successful()) {
+            if ($response->status() === 429) {
+                throw new TvMazeRateLimitedException('TVMaze rate limit exceeded.');
+            }
+
             throw new TvMazeUnavailableException('TVMaze detail is unavailable.');
         }
 
