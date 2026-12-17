@@ -5,7 +5,7 @@ SAIL_COMPOSER_IMAGE := laravelsail/php84-composer:latest
 USER_ID := $(shell id -u)
 GROUP_ID := $(shell id -g)
 
-.PHONY: help bootstrap vendor-install env build build-no-cache up down stop restart shell logs key test test-unit test-feature test-filter duster-lint duster-fix artisan composer sail
+.PHONY: help bootstrap vendor-install env build build-no-cache up down stop restart shell logs key test test-unit test-feature test-integration test-filter duster-lint duster-fix artisan composer sail
 
 help:
 	@printf "%s\n" \
@@ -24,6 +24,7 @@ help:
 		"test          Run the complete Laravel test suite" \
 		"test-unit     Run Unit tests" \
 		"test-feature  Run Feature tests" \
+		"test-integration Run opt-in integration tests against TVMaze" \
 		"test-filter   Run tests with filter=..." \
 		"duster-lint   Check PHP code style with Duster" \
 		"duster-fix    Fix PHP code style with Duster" \
@@ -85,6 +86,9 @@ test-unit:
 
 test-feature:
 	$(SAIL) php ./vendor/bin/pest tests/Feature
+
+test-integration:
+	$(SAIL) run --rm -e TVMAZE_RUN_INTEGRATION_TESTS=true tvmaze php artisan test tests/Integration
 
 test-filter:
 	$(SAIL) test --filter="$(filter)"
