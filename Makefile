@@ -33,7 +33,8 @@ help:
 		"sail          Pass through raw Sail commands with cmd=..."
 
 bootstrap: vendor-install env build up key
-	@printf "\nTVMaze bootstrap complete. Visit %s\n" "http://localhost:$${FORWARD_APP_PORT:-8000}"
+	@APP_URL=$$(grep '^APP_URL=' .env | cut -d= -f2- | tr -d '"'); \
+	printf "\nTVMaze bootstrap complete. Visit %s\n" "$$APP_URL"
 
 vendor-install:
 	mkdir -p .composer
