@@ -66,6 +66,15 @@ TVMAZE_RUN_INTEGRATION_TESTS=false
 No se requiere Laravel Sanctum: estos endpoints son públicos y el ejercicio no
 incluye autenticación ni usuarios.
 
+### Documentación OpenAPI
+
+La API se documenta automáticamente con Scramble. Con la aplicación levantada,
+puedes consultar la documentación interactiva en
+[`/docs/api`](http://localhost:8000/docs/api) y la especificación JSON en
+[`/docs/api.json`](http://localhost:8000/docs/api.json).
+
+![Documentación OpenAPI de TVMaze API](docs/images/api-docs.png)
+
 ### Estructura principal
 
 ```text
