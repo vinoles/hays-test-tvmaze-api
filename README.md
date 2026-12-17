@@ -91,7 +91,16 @@ Cada endpoint tiene un controlador invocable independiente dentro del dominio
 `Series`: una clase, una acción y una única responsabilidad.
 
 Los tests de feature simulan TVMaze para ser deterministas. Existe además un
-test de integración opcional que realiza una petición real. Para ejecutarlo:
+test de integración opcional que realiza una petición real. La suite global
+(`make test`) descubre también este test, pero lo omite por defecto porque es
+opt-in. Para ejecutarlo explícitamente mediante Make:
+
+```bash
+make test-integration
+```
+
+El comando habilita `TVMAZE_RUN_INTEGRATION_TESTS=true` únicamente para esa
+ejecución. Si se ejecuta Artisan directamente dentro del contenedor:
 
 ```bash
 TVMAZE_RUN_INTEGRATION_TESTS=true php artisan test tests/Integration
@@ -113,6 +122,7 @@ solo incluye comandos aplicables a este proyecto:
 | `make test` | Ejecuta todos los tests |
 | `make test-unit` | Ejecuta los tests unitarios |
 | `make test-feature` | Ejecuta los tests funcionales |
+| `make test-integration` | Ejecuta el test opt-in contra TVMaze |
 | `make test-filter filter=ExampleTest` | Ejecuta tests filtrados |
 | `make artisan cmd="route:list"` | Ejecuta un comando Artisan |
 | `make composer cmd="show"` | Ejecuta un comando Composer |
