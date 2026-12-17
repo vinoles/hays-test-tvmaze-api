@@ -5,7 +5,7 @@ SAIL_COMPOSER_IMAGE := laravelsail/php84-composer:latest
 USER_ID := $(shell id -u)
 GROUP_ID := $(shell id -g)
 
-.PHONY: help bootstrap vendor-install env build build-no-cache up down stop restart shell logs key test test-unit test-feature test-filter duster-lint duster-fix artisan composer sail
+.PHONY: help bootstrap vendor-install env build build-no-cache up down stop restart shell logs key test test-unit test-feature test-integration test-filter duster-lint duster-fix artisan composer sail
 
 help:
 	@printf "%s\n" \
@@ -24,6 +24,7 @@ help:
 		"test          Run the complete Laravel test suite" \
 		"test-unit     Run Unit tests" \
 		"test-feature  Run Feature tests" \
+		"test-integration Run opt-in integration tests against TVMaze" \
 		"test-filter   Run tests with filter=..." \
 		"duster-lint   Check PHP code style with Duster" \
 		"duster-fix    Fix PHP code style with Duster" \
@@ -32,7 +33,8 @@ help:
 		"sail          Pass through raw Sail commands with cmd=..."
 
 bootstrap: vendor-install env build up key
-	@printf "\nTVMaze bootstrap complete. Visit %s\n" "http://localhost:$${FORWARD_APP_PORT:-8000}"
+	@APP_URL=$$(awk -F= -v placeholder='$${FORWARD_APP_PORT}' '/^APP_URL=/ { app_url=$$0; sub(/^[^=]*=/, "", app_url) } /^FORWARD_APP_PORT=/ { port=$$2 } END { gsub(/^"|"$$/, "", app_url); while ((position = index(app_url, placeholder)) > 0) app_url = substr(app_url, 1, position - 1) port substr(app_url, position + length(placeholder)); print app_url }' .env); \
+	printf "\nTVMaze bootstrap complete. Visit %s\n" "$$APP_URL"
 
 vendor-install:
 	mkdir -p .composer
@@ -85,6 +87,9 @@ test-unit:
 
 test-feature:
 	$(SAIL) php ./vendor/bin/pest tests/Feature
+
+test-integration:
+	$(SAIL) php ./vendor/bin/pest tests/Integration
 
 test-filter:
 	$(SAIL) test --filter="$(filter)"

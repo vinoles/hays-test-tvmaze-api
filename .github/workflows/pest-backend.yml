@@ -28,5 +28,8 @@ jobs:
           cp .env.example .env
           php artisan key:generate
 
+      - name: Validate OpenAPI contract
+        run: php artisan scramble:export --path=/tmp/tvmaze-api-openapi.json --fail-on-unknown
+
       - name: Run Pest backend suite
         run: ./vendor/bin/pest --ci

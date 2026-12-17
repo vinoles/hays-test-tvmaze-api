@@ -2,6 +2,7 @@
 
 use App\Exceptions\TvMazeInvalidResponseException;
 use App\Exceptions\TvMazeNotFoundException;
+use App\Exceptions\TvMazeRateLimitedException;
 use App\Exceptions\TvMazeUnavailableException;
 use Illuminate\Foundation\Application;
 use Illuminate\Foundation\Configuration\Exceptions;
@@ -26,6 +27,10 @@ return Application::configure(basePath: dirname(__DIR__))
 
         $exceptions->render(function (TvMazeUnavailableException $exception): JsonResponse {
             return response()->json(['message' => $exception->getMessage()], 503);
+        });
+
+        $exceptions->render(function (TvMazeRateLimitedException $exception): JsonResponse {
+            return response()->json(['message' => $exception->getMessage()], 429);
         });
 
         $exceptions->render(function (TvMazeInvalidResponseException $exception): JsonResponse {

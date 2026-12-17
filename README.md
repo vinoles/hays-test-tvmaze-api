@@ -85,6 +85,23 @@ make artisan cmd="scramble:export --path=/tmp/tvmaze-api.json --fail-on-unknown"
 
 La documentación no requiere base de datos ni servicios externos adicionales.
 
+![Documentación OpenAPI de TVMaze API](docs/images/api-docs.png)
+
+### Estructura principal
+
+```text
+app/
+├── Exceptions/                    Errores traducidos de TVMaze
+├── Http/
+│   ├── Controllers/Api/Series/     Acciones HTTP de la API
+│   ├── Requests/Api/Series/        Validación de entrada
+│   └── Resources/Api/Series/       Contrato JSON de salida
+└── Services/                       Integración con TVMaze
+tests/
+├── Feature/Series/                 Contrato observable de los endpoints
+├── Integration/                    Peticiones reales opt-in
+└── Unit/                           Lógica de normalización y errores
+```
 ### Buscar series
 
 ```bash
@@ -95,6 +112,27 @@ curl "http://localhost:8000/api/series?search=girls" \
 El parámetro `search` es obligatorio y debe tener entre 2 y 100 caracteres.
 Una búsqueda sin resultados devuelve `200` con `data: []`.
 
+### Endpoints y respuestas
+
+| Método | Endpoint | Descripción |
+|---|---|---|
+| `GET` | `/api/series?search=girls` | Busca series por texto |
+| `GET` | `/api/series/{id}` | Consulta el detalle de una serie |
+
+Las respuestas exitosas usan el envelope `data`. Una búsqueda devuelve una
+colección y el detalle devuelve un único objeto:
+
+```json
+{
+  "data": {
+    "id": 139,
+    "name": "Girls",
+    "genres": ["Drama", "Romance"],
+    "rating": 6.7
+  }
+}
+```
+
 ### Consultar el detalle de una serie
 
 ```bash
@@ -103,14 +141,31 @@ curl "http://localhost:8000/api/series/139" \
 ```
 
 Los errores de validación devuelven `422`, una serie inexistente devuelve `404`,
-los errores de comunicación devuelven `503` y una respuesta externa inválida
-devuelve `502`.
+un límite de peticiones del proveedor conserva `429`, los errores de
+comunicación devuelven `503` y una respuesta externa inválida devuelve `502`.
+
+Todos los errores usan el formato:
+
+```json
+{
+  "message": "Descripción del error."
+}
+```
 
 Cada endpoint tiene un controlador invocable independiente dentro del dominio
 `Series`: una clase, una acción y una única responsabilidad.
 
 Los tests de feature simulan TVMaze para ser deterministas. Existe además un
-test de integración opcional que realiza una petición real. Para ejecutarlo:
+test de integración opcional que realiza una petición real. La suite global
+(`make test`) descubre también este test, pero lo omite por defecto porque es
+opt-in. Para ejecutarlo explícitamente mediante Make:
+
+```bash
+make test-integration
+```
+
+El comando habilita `TVMAZE_RUN_INTEGRATION_TESTS=true` únicamente para esa
+ejecución. Si se ejecuta Artisan directamente dentro del contenedor:
 
 ```bash
 TVMAZE_RUN_INTEGRATION_TESTS=true php artisan test tests/Integration
@@ -132,10 +187,27 @@ solo incluye comandos aplicables a este proyecto:
 | `make test` | Ejecuta todos los tests |
 | `make test-unit` | Ejecuta los tests unitarios |
 | `make test-feature` | Ejecuta los tests funcionales |
+| `make test-integration` | Ejecuta el test opt-in contra TVMaze |
 | `make test-filter filter=ExampleTest` | Ejecuta tests filtrados |
 | `make artisan cmd="route:list"` | Ejecuta un comando Artisan |
 | `make composer cmd="show"` | Ejecuta un comando Composer |
 | `make sail cmd="ps"` | Ejecuta un comando directo de Sail |
+
+### Troubleshooting
+
+- **El puerto 8000 está ocupado:** define otro valor en
+  `FORWARD_APP_PORT` y vuelve a ejecutar `make up`.
+- **Problemas de permisos:** comprueba que `WWWUSER` y `WWWGROUP` coincidan
+  con tu usuario y grupo del host.
+- **El contenedor no arranca:** ejecuta `make logs` y, si es necesario,
+  reconstruye con `make build-no-cache`.
+- **La API no responde:** confirma que el contenedor está activo con
+  `make sail cmd="ps"` y revisa `TVMAZE_API_URL`.
+- **Necesitas limpiar la configuración cacheada:** ejecuta
+  `make artisan cmd="config:clear"`.
+- **El test de integración falla por red o límite de TVMaze:** la suite normal
+  no depende de internet; ejecuta la integración solo cuando el proveedor esté
+  disponible y respete su límite de peticiones.
 
 ## Configuración Docker
 

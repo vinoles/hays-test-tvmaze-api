@@ -21,6 +21,10 @@ beforeEach(function () {
             return Http::response([], 503);
         }
 
+        if ($query === 'rate-limited') {
+            return Http::response([], 429);
+        }
+
         if ($query === 'invalid-payload') {
             return Http::response('invalid');
         }
@@ -60,6 +64,13 @@ test('returns exactly one result when TVMaze returns one match', function () {
     Http::assertSent(fn (Request $request): bool => $request->data()['q'] === 'gilmore');
 });
 
+test('trims the search query before calling TVMaze', function () {
+    $this->getJson('/api/series?search=%20girls%20')
+        ->assertOk();
+
+    Http::assertSent(fn (Request $request): bool => $request->data()['q'] === 'girls');
+});
+
 test('returns an empty data collection when no series match', function () {
     $this->getJson('/api/series?search=unknown')
         ->assertOk()
@@ -93,10 +104,24 @@ test('returns the exact validation error when the query is missing', function ()
     Http::assertNothingSent();
 });
 
+test('rejects a search query longer than 100 characters', function () {
+    $this->getJson('/api/series?search=' . str_repeat('a', 101))
+        ->assertUnprocessable()
+        ->assertJsonPath('errors.search.0', 'The search field must not be greater than 100 characters.');
+
+    Http::assertNothingSent();
+});
+
 test('returns service unavailable when the search provider fails', function () {
     $this->getJson('/api/series?search=provider-error')
         ->assertServiceUnavailable()
         ->assertExactJson(['message' => 'TVMaze search is unavailable.']);
+});
+
+test('returns too many requests when the search provider rate limits the client', function () {
+    $this->getJson('/api/series?search=rate-limited')
+        ->assertStatus(429)
+        ->assertExactJson(['message' => 'TVMaze rate limit exceeded.']);
 });
 
 test('returns bad gateway when the search provider returns an invalid payload', function () {
