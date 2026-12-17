@@ -64,6 +64,13 @@ test('returns exactly one result when TVMaze returns one match', function () {
     Http::assertSent(fn (Request $request): bool => $request->data()['q'] === 'gilmore');
 });
 
+test('trims the search query before calling TVMaze', function () {
+    $this->getJson('/api/series?search=%20girls%20')
+        ->assertOk();
+
+    Http::assertSent(fn (Request $request): bool => $request->data()['q'] === 'girls');
+});
+
 test('returns an empty data collection when no series match', function () {
     $this->getJson('/api/series?search=unknown')
         ->assertOk()
@@ -93,6 +100,14 @@ test('returns the exact validation error when the query is missing', function ()
                 'search' => ['The search field is required.'],
             ],
         ]);
+
+    Http::assertNothingSent();
+});
+
+test('rejects a search query longer than 100 characters', function () {
+    $this->getJson('/api/series?search=' . str_repeat('a', 101))
+        ->assertUnprocessable()
+        ->assertJsonPath('errors.search.0', 'The search field must not be greater than 100 characters.');
 
     Http::assertNothingSent();
 });

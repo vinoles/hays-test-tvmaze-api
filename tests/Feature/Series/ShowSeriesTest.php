@@ -70,6 +70,14 @@ test('validates when the series id is not numeric', function () {
     Http::assertNothingSent();
 });
 
+test('validates when the series id is less than one', function () {
+    $this->getJson('/api/series/0')
+        ->assertUnprocessable()
+        ->assertJsonPath('errors.id.0', 'The id field must be at least 1.');
+
+    Http::assertNothingSent();
+});
+
 test('fails when the fake receives an unexpected TVMaze URL', function () {
     expect(fn () => app(TvMazeService::class)->find(2))
         ->toThrow(RuntimeException::class, 'Unexpected TVMaze URL: /shows/2');

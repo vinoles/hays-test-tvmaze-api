@@ -62,6 +62,23 @@ test('returns an empty array when TVMaze has no search results', function () {
     expect(app(TvMazeService::class)->search('unknown'))->toBe([]);
 });
 
+test('ignores malformed search results', function () {
+    Http::fake([
+        'https://api.tvmaze.com/search/shows?q=girls' => Http::response([
+            ['unexpected' => true],
+            ['show' => 'invalid'],
+            ['show' => ['id' => 139, 'name' => 'Girls']],
+        ]),
+    ]);
+
+    $result = app(TvMazeService::class)->search('girls');
+
+    expect($result)
+        ->toHaveCount(1)
+        ->and($result[0]['name'] ?? null)
+        ->toBe('Girls');
+});
+
 test('throws when TVMaze returns an invalid response', function () {
     Http::fake([
         'https://api.tvmaze.com/shows/139' => Http::response(['unexpected' => true]),
@@ -86,6 +103,15 @@ test('throws when TVMaze rate limits a request', function () {
     ]);
 
     expect(fn () => app(TvMazeService::class)->search('girls'))
+        ->toThrow(TvMazeRateLimitedException::class);
+});
+
+test('throws when TVMaze rate limits a detail request', function () {
+    Http::fake([
+        'https://api.tvmaze.com/shows/139' => Http::response([], 429),
+    ]);
+
+    expect(fn () => app(TvMazeService::class)->find(139))
         ->toThrow(TvMazeRateLimitedException::class);
 });
 
