@@ -10,7 +10,7 @@ services:
             - 'host.docker.internal:host-gateway'
         ports:
             - '${FORWARD_APP_PORT:-8000}:80'
-            - '${FORWARD_VITE_PORT:-5173}:5173'
+            - '${FORWARD_VITE_PORT:-5174}:5173'
         environment:
             WWWUSER: '${WWWUSER}'
             LARAVEL_SAIL: 1

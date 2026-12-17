@@ -219,7 +219,7 @@ Los puertos publicados siguen la convención `FORWARD_*` de Veetri:
 | Variable | Valor por defecto | Uso |
 |---|---:|---|
 | `FORWARD_APP_PORT` | `8000` | Puerto HTTP del host hacia el puerto 80 del contenedor |
-| `FORWARD_VITE_PORT` | `5173` | Puerto Vite del host hacia el puerto 5173 del contenedor |
+| `FORWARD_VITE_PORT` | `5174` | Puerto Vite del host hacia el puerto 5173 del contenedor |
 
 Estas variables sobrescriben únicamente los puertos del host; no cambian los
 puertos internos del contenedor.
