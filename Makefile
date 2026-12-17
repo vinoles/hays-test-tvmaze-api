@@ -88,7 +88,7 @@ test-feature:
 	$(SAIL) php ./vendor/bin/pest tests/Feature
 
 test-integration:
-	$(SAIL) run --rm -e TVMAZE_RUN_INTEGRATION_TESTS=true tvmaze php artisan test tests/Integration
+	$(SAIL) php ./vendor/bin/pest tests/Integration
 
 test-filter:
 	$(SAIL) test --filter="$(filter)"
