@@ -1,11 +1,12 @@
 {
     "$schema": "https://getcomposer.org/schema.json",
-    "name": "laravel/laravel",
+    "name": "vinoles/tvmaze-api",
     "type": "project",
-    "description": "The skeleton application for the Laravel framework.",
+    "description": "Laravel API that searches TV series through TVMaze.",
     "keywords": [
         "laravel",
-        "framework"
+        "tvmaze",
+        "api"
     ],
     "license": "MIT",
     "require": {
